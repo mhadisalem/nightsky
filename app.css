@@ -1,0 +1,81 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%; background: #000; color: #e0e0e0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden; -webkit-tap-highlight-color: transparent; user-select: none;
+}
+#app { position: relative; width: 100%; height: 100%; }
+.view { position: absolute; inset: 0; }
+#cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; z-index: 1; }
+.hidden { display: none !important; }
+.top-bar {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+  padding: calc(12px + env(safe-area-inset-top, 40px)) 16px 8px;
+}
+.search { background: #1c1c1e; border-radius: 12px; padding: 12px 14px; color: #8e8e93; font-size: 15px; }
+.side-actions {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-40%);
+  z-index: 10; display: flex; flex-direction: column; gap: 12px;
+}
+.fab {
+  width: 48px; height: 48px; border-radius: 50%; border: none;
+  background: rgba(28,28,30,0.92); color: #4fc3f7; font-size: 18px; cursor: pointer;
+}
+.fab.on { background: rgba(79,195,247,0.35); }
+.bottom-nav {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 15;
+  display: flex; background: #0a0a0f; border-top: 1px solid #1a1a24;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.nav-item { flex: 1; background: none; border: none; color: #888; padding: 12px 4px 14px; font-size: 12px; cursor: pointer; }
+.nav-item.active { color: #4fc3f7; }
+.hud {
+  position: absolute; bottom: 56px; left: 0; right: 0; z-index: 9;
+  background: rgba(17,17,22,0.92); border-radius: 20px 20px 0 0;
+  padding: 14px 20px; font-size: 13px; color: #aaa; text-align: center;
+}
+.panel {
+  z-index: 5; background: #000; overflow-y: auto;
+  padding: calc(48px + env(safe-area-inset-top, 20px)) 16px 90px;
+}
+.panel h1 { font-weight: 300; font-size: 28px; color: #fff; margin-bottom: 4px; }
+.panel .sub { color: #8e8e93; font-size: 14px; margin-bottom: 16px; }
+.card { background: #1c1c1e; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+.card h3 { color: #fff; font-size: 17px; font-weight: 500; }
+.card .fa { color: #4fc3f7; font-size: 13px; margin-top: 2px; }
+.card .meta { color: #8e8e93; font-size: 12px; margin-top: 6px; line-height: 1.4; }
+.row {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #1c1c1e; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; color: #fff; font-size: 15px;
+}
+.hint { color: #636366; font-size: 12px; line-height: 1.55; margin-top: 20px; }
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 40;
+  background: rgba(28,28,30,0.98); border-radius: 22px 22px 0 0;
+  padding: 16px 20px calc(28px + env(safe-area-inset-bottom, 0));
+}
+.sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; color: #fff; font-size: 17px; }
+.close-x {
+  width: 32px; height: 32px; border-radius: 50%; border: none;
+  background: #2c2c2e; color: #8e8e93; font-size: 22px; line-height: 1; cursor: pointer; flex-shrink: 0;
+}
+.overlay {
+  position: absolute; inset: 0; z-index: 50; background: rgba(0,0,0,0.95);
+  padding: calc(16px + env(safe-area-inset-top, 40px)) 16px 24px; overflow-y: auto;
+}
+.search-bar-row { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; }
+#searchInput {
+  flex: 1; background: #1c1c1e; border: none; border-radius: 12px;
+  padding: 12px 14px; color: #fff; font-size: 16px; outline: none;
+}
+.search-results .card { cursor: pointer; }
+.time-panel {
+  position: absolute; top: 100px; left: 24px; right: 24px; z-index: 35;
+  background: rgba(28,28,30,0.96); border-radius: 16px; padding: 16px;
+}
+.time-panel .meta { color: #8e8e93; font-size: 13px; margin-top: 8px; }
+body.red-mode .fab { color: #ff3b30; }
+body.red-mode .nav-item.active { color: #ff3b30; }
+body.red-mode .search { color: #ff8a80; }
+body.red-mode .fab.on { background: rgba(255,59,48,0.35); }

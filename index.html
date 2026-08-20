@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Night Sky</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div id="boot" style="position:fixed;inset:0;background:#000;color:#4fc3f7;display:flex;align-items:center;justify-content:center;z-index:999;font-family:sans-serif;font-size:16px;">
+    در حال بارگذاری آسمان…
+  </div>
+  <div id="app">
+    <div id="view-sky" class="view">
+      <video id="cam" playsinline muted autoplay class="hidden"></video>
+      <canvas id="sky"></canvas>
+      <header class="top-bar">
+        <div class="search" id="searchOpen">جستجوی ستاره، سیاره…</div>
+      </header>
+      <div class="side-actions">
+        <button type="button" class="fab" id="btnPoint">📍</button>
+        <button type="button" class="fab" id="btnAr">📷</button>
+        <button type="button" class="fab" id="btnNight">🌙</button>
+      </div>
+      <div id="hud" class="hud">آسمان شب — دو انگشت زوم · لمس جزئیات</div>
+    </div>
+    <section id="view-planets" class="view panel hidden">
+      <h1>سیارات و ماه</h1>
+      <div id="planet-list"></div>
+    </section>
+    <section id="view-constellations" class="view panel hidden">
+      <h1>صورت‌های فلکی</h1>
+      <div id="constellation-list"></div>
+    </section>
+    <section id="view-settings" class="view panel hidden">
+      <h1>تنظیمات</h1>
+      <label class="row"><span>Night Vision</span><input type="checkbox" id="optRed" /></label>
+      <label class="row"><span>برچسب نام‌ها</span><input type="checkbox" id="optLabels" checked /></label>
+      <p class="hint">اگر صفحه خالی است، با HTTPS (GitHub Pages) باز کنید نه فایل محلی.</p>
+    </section>
+    <nav class="bottom-nav">
+      <button type="button" class="nav-item active" data-view="sky">آسمان</button>
+      <button type="button" class="nav-item" data-view="planets">سیارات</button>
+      <button type="button" class="nav-item" data-view="constellations">صورت‌ها</button>
+      <button type="button" class="nav-item" data-view="settings">تنظیمات</button>
+    </nav>
+    <div id="sheet" class="sheet hidden">
+      <div class="sheet-head">
+        <strong id="sheet-title">—</strong>
+        <button type="button" class="close-x" id="sheetClose">×</button>
+      </div>
+      <div id="sheet-body"></div>
+    </div>
+    <div id="searchOverlay" class="overlay hidden">
+      <div class="search-bar-row">
+        <input type="search" id="searchInput" placeholder="جستجو…" />
+        <button type="button" class="close-x" id="searchClose">×</button>
+      </div>
+      <div id="searchResults"></div>
+    </div>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/astro.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      var b = document.getElementById('boot');
+      if (b) b.style.display = 'none';
+    });
+    setTimeout(function () {
+      var b = document.getElementById('boot');
+      if (b && b.style.display !== 'none') {
+        b.innerHTML = 'اگر هنوز می‌بینید، فایل‌ها کامل آپلود نشده یا باید از GitHub Pages باز کنید.';
+      }
+    }, 4000);
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+  </script>
+</body>
+</html>
